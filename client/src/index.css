@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-primary: var(--primary);
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-border: var(--border);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 4px 10px -5px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+:root {
+  --primary: #000000;
+  --background: #ffffff;
+  --card: #ffffff;
+  --text: #0d0d0d;
+  --border: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --primary: #ffffff;
+  --background: #050505;
+  --card: #0c0c0c;
+  --text: #f0f0f0;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.01);
+  --shadow-glow: 0 0 30px rgba(255, 255, 255, 0.03);
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-white/70 border border-white/20 dark:bg-black/70 dark:border-white/10;
+}
+
+.card-ice {
+  @apply bg-card border border-border shadow-premium rounded-[2.5rem] transition-all duration-500 hover:shadow-glow hover:-translate-y-1;
+}
+
+.btn-ice {
+  @apply relative overflow-hidden bg-primary text-background font-bold py-4 px-8 rounded-2xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-2xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-br from-text to-text/40;
+}
+
+
